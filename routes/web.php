@@ -188,6 +188,10 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::delete('/accounts/{account}', [PaymentAccountController::class, 'destroy'])->name('accounts.destroy')->can('delete', 'account');
 
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+    Route::get('/autopay', [\App\Http\Controllers\AutoPayController::class, 'index'])->name('autopay.index');
+    Route::post('/autopay', [\App\Http\Controllers\AutoPayController::class, 'store'])->middleware('throttle:5,1')->name('autopay.store');
+    Route::post('/autopay/{mandate}/refresh', [\App\Http\Controllers\AutoPayController::class, 'refresh'])->middleware('throttle:10,1')->name('autopay.refresh');
+    Route::post('/autopay/{mandate}/cancel', [\App\Http\Controllers\AutoPayController::class, 'cancel'])->middleware('throttle:5,1')->name('autopay.cancel');
     Route::get('/orders/export', [OrderController::class, 'export'])->middleware('throttle:5,1')->name('orders.export');
     Route::get('/orders/create', [OrderController::class, 'create'])->name('orders.create');
     Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');

@@ -12,6 +12,7 @@
             ['dashboard', 'Dashboard', 'home', 'dashboard'],
             ['orders.index', 'Orders', 'receipt', 'orders.*'],
             ['accounts.index', 'UPI Accounts', 'qr', 'accounts.*'],
+            ['autopay.index', 'AutoPay · Test', 'clock', 'autopay.*'],
         ],
         'Subscription' => [
             ['subscription', 'Subscription', 'receipt', 'subscription'],
