@@ -76,3 +76,6 @@ Thumbs.db
 /auth.json
 Homestead.json
 Homestead.yaml
+
+# NamsPe container deployment secrets
+.env.deploy

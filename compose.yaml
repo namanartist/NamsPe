@@ -1,0 +1,105 @@
+name: namspe
+x-app: &app
+  build: .
+  restart: unless-stopped
+  environment: &app-env
+    NAMSPE_ENABLE_BACKEND: "true"
+    APP_ENV: production
+    APP_DEBUG: "false"
+    APP_NAME: NamsPe
+    APP_KEY: ${APP_KEY:?generate a stable app key}
+    APP_URL: https://${NAMSPE_DOMAIN:?set your domain}
+    ASSET_URL: https://${NAMSPE_DOMAIN}
+    DB_CONNECTION: mysql
+    DB_HOST: mysql
+    DB_PORT: "3306"
+    DB_DATABASE: namspe
+    DB_USERNAME: namspe
+    DB_PASSWORD: ${MYSQL_PASSWORD:?set a strong database password}
+    SESSION_SECURE_COOKIE: "true"
+    SESSION_DRIVER: database
+    CACHE_STORE: database
+    QUEUE_CONNECTION: database
+    TRUSTED_PROXIES: 172.30.50.2
+    NAMSPE_ADMIN_EMAIL: ${NAMSPE_ADMIN_EMAIL:?set admin email}
+    NAMSPE_ADMIN_PASSWORD: ${NAMSPE_ADMIN_PASSWORD:?set admin password}
+  volumes:
+    - app-storage:/var/www/namspe/storage
+  networks: [backend]
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: namspe
+      MYSQL_USER: namspe
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set a distinct root password}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+  web:
+    <<: *app
+    environment:
+      <<: *app-env
+      NAMSPE_ROLE: web
+      PORT: "10000"
+      GATEWAY_VERIFICATION_NODE_ID: namspe-web-1
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:10000/up') === false ? 1 : 0);"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+  worker:
+    <<: *app
+    environment:
+      <<: *app-env
+      NAMSPE_ROLE: worker
+      GATEWAY_VERIFICATION_NODE_ID: namspe-worker-1
+    depends_on:
+      web:
+        condition: service_healthy
+  scheduler:
+    <<: *app
+    environment:
+      <<: *app-env
+      NAMSPE_ROLE: scheduler
+      GATEWAY_VERIFICATION_NODE_ID: namspe-scheduler-1
+    depends_on:
+      web:
+        condition: service_healthy
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      NAMSPE_DOMAIN: ${NAMSPE_DOMAIN}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      backend:
+        ipv4_address: 172.30.50.2
+    depends_on:
+      web:
+        condition: service_healthy
+networks:
+  backend:
+    ipam:
+      config:
+        - subnet: 172.30.50.0/24
+volumes:
+  mysql-data:
+  app-storage:
+  caddy-data:
+  caddy-config:
