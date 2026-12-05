@@ -147,6 +147,16 @@
                 </div>
             @endif
 
+            <div class="np-tools" aria-label="Workspace tools">
+                <button type="button" class="btn btn-secondary" data-np-search><x-icon name="search" class="w-4 h-4"/> Quick navigation <kbd>Ctrl K</kbd></button>
+                <button type="button" class="btn btn-secondary" data-np-density aria-pressed="false">Compact view</button>
+                <a href="{{ route('docs') }}" class="btn btn-ghost">Integration guide</a>
+            </div>
+            <dialog id="np-command" class="np-command" aria-labelledby="np-command-title">
+              <div class="np-command-head"><h2 id="np-command-title">Jump to a page</h2><button type="button" class="btn btn-ghost" data-np-close aria-label="Close">×</button></div>
+              <input class="input" id="np-query" placeholder="Find a workspace page…" aria-label="Search workspace pages">
+              <div id="np-results"></div><p id="np-no-results" hidden>No matching pages.</p>
+            </dialog>
             @yield('content')
         </main>
     </div>

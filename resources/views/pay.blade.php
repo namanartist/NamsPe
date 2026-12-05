@@ -27,11 +27,12 @@
         <a class="mx-auto mt-4 btn btn-secondary" href="{{ route('billing.show', $order->subscription_invoice_id) }}">Back to subscription invoice</a>
     @endif
     <div class="flex-1 flex items-center justify-center p-4 sm:p-8">
-        <div class="w-full max-w-3xl bg-white rounded-2xl shadow-pop ring-1 ring-slate-200 overflow-hidden grid md:grid-cols-5">
+        <div class="np-payment w-full max-w-3xl bg-white rounded-2xl shadow-pop ring-1 ring-slate-200 overflow-hidden grid md:grid-cols-5">
 
             {{-- Summary --}}
-            <div class="md:col-span-2 relative bg-slate-950 text-white p-6 sm:p-8 flex flex-col overflow-hidden">
+            <div class="np-summary md:col-span-2 relative bg-slate-950 text-white p-6 sm:p-8 flex flex-col overflow-hidden">
                 <div class="hero-gradient absolute inset-0 opacity-50"></div>
+                <div class="relative mb-6"><x-logo dark /></div>
                 <div class="relative flex items-center gap-3">
                     <x-avatar :name="$merchant" size="w-11 h-11 text-base" class="!bg-white/10 !text-white ring-1 ring-white/20" />
                     <div class="min-w-0">
@@ -61,7 +62,7 @@
                         <div class="relative w-14 h-14">
                             <svg viewBox="0 0 36 36" class="w-14 h-14 -rotate-90">
                                 <circle cx="18" cy="18" r="16" fill="none" stroke="rgb(255 255 255 / .12)" stroke-width="3" />
-                                <circle id="ring" cx="18" cy="18" r="16" fill="none" stroke="#818cf8" stroke-width="3" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="0" class="ring-transition" />
+                                <circle id="ring" cx="18" cy="18" r="16" fill="none" stroke="#c8f477" stroke-width="3" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="0" class="ring-transition" />
                             </svg>
                             <div id="timer" class="absolute inset-0 grid place-items-center font-mono text-xs font-medium">--:--</div>
                         </div>
@@ -86,6 +87,7 @@
                             @if ($order->utr)<div class="flex justify-between px-4 py-3"><dt class="text-slate-500">UTR</dt><dd class="font-mono font-medium text-slate-900">{{ $order->utr }}</dd></div>@endif
                             <div class="flex justify-between px-4 py-3"><dt class="text-slate-500">Paid at</dt><dd class="font-medium text-slate-900">{{ $order->paid_at?->format('d M Y, h:i A') }}</dd></div>
                         </dl>
+                        <button type="button" data-np-print class="btn btn-secondary mt-5">Print payment confirmation</button>
                         <p class="mt-6 text-xs text-slate-400">You can safely close this page.</p>
                     </div>
                 @elseif ($order->status === 'review')

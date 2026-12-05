@@ -6,7 +6,8 @@
     @section('back', auth()->user()->isAdmin() && $order->user_id !== auth()->id() ? route('admin.orders') : route('orders.index'))
     @section('actions')
         <button type="button" data-copy="{{ $order->paymentUrl() }}" class="btn btn-secondary"><x-icon name="copy" class="w-4 h-4" /><span data-copy-label>Copy link</span></button>
-        <a href="{{ $order->paymentUrl() }}" target="_blank" class="btn btn-secondary"><x-icon name="external" class="w-4 h-4" /> Open checkout</a>
+        <button type="button" data-np-share="{{ $order->paymentUrl() }}" class="btn btn-secondary">Share link</button>
+        <a href="{{ $order->paymentUrl() }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"><x-icon name="external" class="w-4 h-4" /> Open checkout</a>
     @endsection
 @endif
 

@@ -45,6 +45,9 @@
         </form>
     </div>
 
+    @unless($orders->isEmpty())
+    <div class="np-export-bar"><span>Export the currently displayed page (no customer contact details)</span><button type="button" class="btn btn-secondary" data-np-export>Download CSV</button></div>
+    @endunless
     @include('orders._table')
 
     @if ($orders->hasPages())

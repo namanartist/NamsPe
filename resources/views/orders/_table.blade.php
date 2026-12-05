@@ -6,7 +6,7 @@
     </x-empty>
 @else
 <div class="overflow-x-auto">
-    <table class="min-w-full divide-y divide-slate-100">
+    <table data-np-orders class="min-w-full divide-y divide-slate-100">
         <thead class="bg-slate-50/70">
             <tr>
                 <th class="th">Order</th>
@@ -25,7 +25,7 @@
                         ? route('admin.merchants.orders.show', [$merchantPreview, $order])
                         : route('orders.show', $order);
                 @endphp
-                <tr class="hover:bg-slate-50/80 cursor-pointer transition" data-href="{{ $orderUrl }}">
+                <tr class="hover:bg-slate-50/80 cursor-pointer transition" data-href="{{ $orderUrl }}" data-np-order="{{ $order->order_no }}" data-np-amount="{{ $order->amount }}" data-np-status="{{ $order->status }}" data-np-date="{{ $order->created_at->toIso8601String() }}">
                     <td class="td">
                         <a href="{{ $orderUrl }}" class="font-mono text-[13px] font-medium text-slate-900 hover:text-brand-600">{{ $order->order_no }}</a>
                         @if ($order->client_order_id !== $order->order_no)

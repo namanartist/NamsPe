@@ -3,8 +3,8 @@
 @section('body')
 <div class="min-h-full grid lg:grid-cols-2">
     {{-- Brand panel --}}
-    <div class="relative hidden lg:flex flex-col justify-between overflow-hidden bg-slate-950 p-12 text-white">
-        <div class="absolute inset-0 opacity-40" style="background: radial-gradient(600px circle at 20% 20%, rgb(79 70 229 / .55), transparent 60%), radial-gradient(500px circle at 90% 80%, rgb(14 165 233 / .35), transparent 60%);"></div>
+    <div class="np-guest relative hidden lg:flex flex-col justify-between overflow-hidden bg-slate-950 p-12 text-white">
+        <div class="absolute inset-0 opacity-40" style="background: radial-gradient(600px circle at 20% 20%, rgb(37 147 93 / .55), transparent 60%), radial-gradient(500px circle at 90% 80%, rgb(167 233 112 / .18), transparent 60%);"></div>
         <div class="absolute inset-0 opacity-[0.07]" style="background-image: linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px); background-size: 40px 40px;"></div>
 
         <a href="{{ route('home') }}" class="relative"><x-logo dark /></a>

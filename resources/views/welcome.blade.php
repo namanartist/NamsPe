@@ -5,108 +5,27 @@
 <div class="bg-white">
     @include('layouts.public-nav')
 
-    {{-- Hero --}}
-    <section class="relative overflow-hidden bg-white">
-        <div class="absolute inset-0 -z-0" style="background: radial-gradient(900px circle at 80% -10%, rgb(99 102 241 / .13), transparent 55%), radial-gradient(600px circle at 5% 100%, rgb(14 165 233 / .09), transparent 55%);"></div>
-        <div class="absolute top-16 right-0 w-80 h-80 bg-brand-100/30 rounded-full blur-3xl -z-0 pointer-events-none"></div>
-        <div class="absolute bottom-0 left-0 w-64 h-64 bg-sky-100/30 rounded-full blur-3xl -z-0 pointer-events-none"></div>
-        <div class="relative mx-auto max-w-6xl px-4 sm:px-6 pt-16 pb-20 lg:pt-24 lg:pb-28 grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-                @if (config('auth.allow_registration', false))
-                <a href="{{ route('register') }}" class="inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 ring-1 ring-inset ring-brand-600/20 hover:bg-brand-100 transition-colors">
-                    <span class="flex h-2 w-2 rounded-full bg-brand-500 animate-pulse"></span>
-                    {{ $trialPlan ? 'Request a '.config('saas.trial_days').'-day trial' : 'Request an account' }}
-                    <x-icon name="arrow-right" class="w-3 h-3" />
-                </a>
-                @endif
-                <h1 class="mt-6 text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-slate-900 leading-[1.08]">
-                    Accept UPI payments
-                    <span class="relative whitespace-nowrap">
-                        <span class="bg-gradient-to-r from-brand-600 to-sky-500 bg-clip-text text-transparent">directly</span>
-                        <svg class="absolute -bottom-1 left-0 w-full" viewBox="0 0 200 8" fill="none" preserveAspectRatio="none"><path d="M0 6 Q50 0 100 4 Q150 8 200 2" stroke="url(#ug)" stroke-width="2.5" stroke-linecap="round" fill="none"/><defs><linearGradient id="ug" x1="0" y1="0" x2="200" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#4f46e5"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient></defs></svg>
-                    </span>
-                    in your bank account
-                </h1>
-                <p class="mt-6 text-lg text-slate-600 max-w-xl leading-relaxed">Dynamic QR for every order, supported provider verification and signed webhooks. Customers pay your configured UPI account directly.</p>
-                <div class="mt-10 flex flex-wrap gap-3">
-                    @if (config('auth.allow_registration', false))
-                    <a href="{{ route('register') }}" class="btn btn-primary btn-lg shadow-lg shadow-brand-600/30 hover:shadow-xl hover:shadow-brand-600/40 transition-all">{{ $trialPlan ? 'Request trial' : 'Request an account' }} <x-icon name="arrow-right" class="w-5 h-5" /></a>
-                    @endif
-                    <a href="{{ route('docs') }}" class="btn btn-secondary btn-lg"><x-icon name="code" class="w-5 h-5" /> View API docs</a>
-                </div>
-                <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-500">
-                    @foreach (['Direct UPI payments', 'All UPI apps', 'Merchant dashboard'] as $point)
-                        <span class="flex items-center gap-1.5"><x-icon name="check-circle" class="w-4 h-4 text-emerald-500" /> {{ $point }}</span>
-                    @endforeach
-                </div>
-            </div>
-
-            {{-- Product mock --}}
-            <div class="relative mx-auto w-full max-w-md">
-                <div class="absolute -inset-4 bg-gradient-to-tr from-brand-200/50 to-sky-200/40 blur-2xl rounded-[2rem]"></div>
-                <div class="relative bg-white rounded-2xl shadow-pop ring-1 ring-slate-200 overflow-hidden">
-                    <div class="bg-slate-950 text-white px-6 py-5 flex items-center justify-between">
-                        <div class="flex items-center gap-3">
-                            <x-avatar name="Sharma Electronics" class="!bg-white/10 !text-white" />
-                            <div><div class="text-xs text-slate-400">Paying to</div><div class="font-semibold text-sm">Sharma Electronics</div></div>
-                        </div>
-                        <div class="text-right"><div class="text-xs text-slate-400">Amount</div><div class="font-bold">₹2,499.00</div></div>
-                    </div>
-                    <div class="p-6 flex flex-col items-center">
-                        <div class="p-3 rounded-xl ring-1 ring-slate-200">
-                            <svg viewBox="0 0 29 29" class="w-40 h-40" shape-rendering="crispEdges">
-                                @php
-                                    // Decorative QR-like pattern for the illustration.
-                                    mt_srand(7);
-                                    $finder = fn ($x, $y) => ($x < 7 && $y < 7) || ($x > 21 && $y < 7) || ($x < 7 && $y > 21);
-                                @endphp
-                                @foreach ([[0, 0], [22, 0], [0, 22]] as [$fx, $fy])
-                                    <rect x="{{ $fx }}" y="{{ $fy }}" width="7" height="7" fill="#0f172a"/><rect x="{{ $fx + 1 }}" y="{{ $fy + 1 }}" width="5" height="5" fill="white"/><rect x="{{ $fx + 2 }}" y="{{ $fy + 2 }}" width="3" height="3" fill="#0f172a"/>
-                                @endforeach
-                                @for ($y = 0; $y < 29; $y++)
-                                    @for ($x = 0; $x < 29; $x++)
-                                        @if (! $finder($x, $y) && mt_rand(0, 100) < 48)<rect x="{{ $x }}" y="{{ $y }}" width="1" height="1" fill="#0f172a"/>@endif
-                                    @endfor
-                                @endfor
-                            </svg>
-                        </div>
-                        <div class="mt-4 flex gap-2">
-                            @foreach ([['GPay', 'text-[#1a73e8]'], ['PhonePe', 'text-[#5f259f]'], ['Paytm', 'text-[#00baf2]'], ['BHIM', 'text-[#f47920]']] as [$app, $c])
-                                <span class="rounded-full bg-slate-50 ring-1 ring-slate-200 px-2.5 py-0.5 text-[11px] font-bold {{ $c }}">{{ $app }}</span>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-                <div class="absolute -right-4 sm:-right-10 bottom-10 bg-white rounded-xl shadow-pop ring-1 ring-slate-200 px-4 py-3 flex items-center gap-3">
-                    <span class="grid place-items-center w-9 h-9 rounded-full bg-emerald-500 text-white"><x-icon name="check" class="w-5 h-5" /></span>
-                    <div><div class="text-sm font-semibold text-slate-900">Payment received</div><div class="text-xs text-slate-500">₹2,499.00 · just now</div></div>
-                </div>
-                <div class="absolute -left-4 sm:-left-10 top-24 bg-white rounded-xl shadow-pop ring-1 ring-slate-200 px-3 py-2 flex items-center gap-2">
-                    <x-icon name="link" class="w-4 h-4 text-brand-600" /><span class="font-mono text-[11px] text-slate-700">order.paid → 200 OK</span>
-                </div>
-            </div>
+    <section class="np-hero">
+      <div class="np-hero-inner">
+        <div><span class="np-eyebrow">NAMS LAB / PAYMENT TOOLS</span>
+          <h1>Get paid.<br><em>On your terms.</em></h1>
+          <p>Payment links, dynamic UPI QR codes and order tracking in one workspace. Customers pay your configured UPI account directly.</p>
+          <div class="np-actions">
+          @auth
+          <a class="btn btn-primary btn-lg" href="{{ route('dashboard') }}">Open workspace</a>
+          @else
+          @if(config('auth.allow_registration',false))
+          <a class="btn btn-primary btn-lg" href="{{ route('register') }}">Get started</a>
+          @else
+          <a class="btn btn-primary btn-lg" href="{{ route('login') }}">Sign in</a>
+          @endif
+          @endauth
+          <a class="btn btn-secondary btn-lg" href="{{ route('docs') }}">Explore API</a>
+          </div>
         </div>
+        <div class="np-glass-demo"><x-logo dark /><span class="np-demo-label">ILLUSTRATIVE CHECKOUT</span><strong>₹2,499.00</strong><div class="np-demo-tile"><x-icon name="qr" class="w-7 h-7"/> Dynamic UPI QR</div><div class="np-demo-tile"><x-icon name="receipt" class="w-7 h-7"/> Order tracking</div><div class="np-demo-tile"><x-icon name="code" class="w-7 h-7"/> Signed webhooks</div><small>Example only · no payment initiated</small></div>
+      </div>
     </section>
-
-    {{-- Stats --}}
-    <section class="border-y border-slate-200/70 bg-slate-50 py-12">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6">
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 text-center">
-                @foreach ([
-                    ['₹0', 'Transaction fee', 'text-emerald-600'],
-                    ['< 5s', 'Auto verification', 'text-brand-600'],
-                    ['99.9%', 'Uptime SLA', 'text-sky-600'],
-                    ['6 UPI apps', 'Supported', 'text-amber-600'],
-                ] as [$val, $label, $color])
-                    <div class="group">
-                        <div class="text-3xl sm:text-4xl font-extrabold tracking-tight {{ $color }}">{{ $val }}</div>
-                        <div class="mt-1.5 text-sm text-slate-500 font-medium">{{ $label }}</div>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
     {{-- Integrations strip --}}
     <section class="bg-white py-10 border-b border-slate-200/70">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 text-center">
@@ -207,34 +126,6 @@
             </div>
         </div>
     </section>
-        <div class="mx-auto max-w-6xl px-4 sm:px-6">
-            <div class="text-center mb-12">
-                <div class="text-sm font-semibold text-brand-600">Trusted by merchants</div>
-                <h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">What our users say</h2>
-            </div>
-            <div class="grid sm:grid-cols-3 gap-6">
-                @foreach ([
-                    ['Rahul Verma', 'E-commerce Store Owner', 'RV', 'Integration took less than an hour. Payments hit my account instantly — no waiting for settlements.'],
-                    ['Priya Nair', 'Freelance Designer', 'PN', 'Finally a payment tool that doesn\'t take a cut. The QR checkout looks professional and my clients love it.'],
-                    ['Amit Joshi', 'SaaS Founder', 'AJ', 'Webhooks are rock solid. We\'ve processed thousands of orders without a single missed notification.'],
-                ] as [$name, $role, $initials, $quote])
-                    <div class="card p-6 flex flex-col gap-4">
-                        <div class="flex gap-1">
-                            @for ($i = 0; $i < 5; $i++)
-                                <svg class="w-4 h-4 text-amber-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                            @endfor
-                        </div>
-                        <p class="text-slate-600 text-sm leading-relaxed flex-1">"{{ $quote }}"</p>
-                        <div class="flex items-center gap-3 pt-2 border-t border-slate-100">
-                            <div class="grid place-items-center w-9 h-9 rounded-full bg-brand-600 text-white text-xs font-bold">{{ $initials }}</div>
-                            <div><div class="text-sm font-semibold text-slate-900">{{ $name }}</div><div class="text-xs text-slate-500">{{ $role }}</div></div>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
     {{-- How it works --}}
     <section id="how" class="py-20 lg:py-28">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 grid lg:grid-cols-2 gap-16 items-center">
