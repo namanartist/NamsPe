@@ -96,7 +96,7 @@
                     </thead>
                     <tbody class="divide-y divide-slate-100">
                         @foreach ([
-                            ['Transaction fee', '0%', '1.5–2.5%'],
+                            ['Fees', 'Plan and provider dependent', 'Provider dependent'],
                             ['Settlement time', 'Instant', '1–3 business days'],
                             ['Holds your funds', 'Never', 'Yes'],
                             ['RBI registration needed', 'No', 'Yes'],
@@ -235,7 +235,7 @@
                     <span class="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span> {{ $trialPlan ? config('saas.trial_days').'-day trial · No card required' : 'Merchant signup' }}
                 </span>
                 <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Start accepting UPI payments today</h2>
-                <p class="mt-4 text-lg text-slate-300 max-w-xl mx-auto">Set up in minutes. No paperwork, no setup fee. Money goes directly to your bank account.</p>
+                <p class="mt-4 text-lg text-slate-300 max-w-xl mx-auto">Configure your receiving account and verification provider. Applicable onboarding requirements and fees depend on your plan and provider.</p>
                 <div class="mt-8 flex flex-wrap justify-center gap-3">
                     @if (config('auth.allow_registration', false))
                     <a href="{{ route('register') }}" class="btn btn-lg bg-white text-slate-900 hover:bg-slate-100 shadow-xl">{{ $trialPlan ? 'Request trial' : 'Request an account' }} <x-icon name="arrow-right" class="w-5 h-5" /></a>

@@ -46,7 +46,7 @@
     </div>
 
     @unless($orders->isEmpty())
-    <div class="np-export-bar"><span>Export the currently displayed page (no customer contact details)</span><button type="button" class="btn btn-secondary" data-np-export>Download CSV</button></div>
+    <div class="np-export-bar"><span>Export the currently displayed page (no customer contact details)</span><div class="flex flex-wrap gap-2"><button type="button" class="btn btn-secondary" data-np-export>This page CSV</button>@unless($merchantPreview)<a class="btn btn-primary" href="{{ route('orders.export', array_filter(['environment' => $environment, 'status' => request('status'), 'q' => request('q')])) }}">All filtered CSV</a>@endunless</div></div>
     @endunless
     @include('orders._table')
 

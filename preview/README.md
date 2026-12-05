@@ -1,0 +1,2 @@
+# NamsPe interactive preview
+Static, sample-only frontend. No credential forms, UPI intents, real QR codes, backend calls, or persistence. Deploy only this directory to the public static host. Production gateway needs a separately configured Laravel/MySQL host.

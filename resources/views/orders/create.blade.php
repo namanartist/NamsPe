@@ -22,6 +22,11 @@
                     class="input pl-10 py-3 text-2xl font-semibold" placeholder="0.00">
             </div>
             <p class="help">Between ₹1 and ₹1,00,000.</p>
+            <div class="np-amount-presets" aria-label="Quick amounts">
+                @foreach ([100, 250, 500, 1000, 2500, 5000] as $preset)
+                    <button type="button" class="btn btn-secondary" data-np-amount-preset="{{ $preset }}">₹{{ number_format($preset) }}</button>
+                @endforeach
+            </div>
         </div>
 
         <div class="mb-5">
@@ -47,7 +52,7 @@
     </form>
 
     <div class="lg:col-span-2">
-        <div class="card p-6 bg-gradient-to-br from-slate-900 to-brand-950 text-white ring-0">
+        <div class="np-create-preview card p-6 bg-gradient-to-br from-slate-900 to-brand-950 text-white ring-0">
             <div class="text-xs font-semibold uppercase tracking-wider text-brand-200">Customer will see</div>
             <div class="mt-4 flex items-center gap-3">
                 <x-avatar :name="auth()->user()->displayName()" class="!bg-white/10 !text-white" />

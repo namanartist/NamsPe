@@ -42,6 +42,39 @@ class OrderController extends Controller
         ]);
     }
 
+    /** Export only the authenticated owner's filtered orders, without customer contacts. */
+    public function export(Request $request)
+    {
+        $filters = $request->validate([
+            'environment' => ['nullable', 'in:live,sandbox'],
+            'status' => ['nullable', 'in:paid,pending,review,failed,expired'],
+            'q' => ['nullable', 'string', 'max:255'],
+        ]);
+        $environment = $filters['environment'] ?? Order::LIVE;
+        $query = $request->user()->orders()->where('environment', $environment);
+        if (! empty($filters['status'])) {
+            $query->where('status', $filters['status']);
+        }
+        if (! empty($filters['q'])) {
+            $search = $filters['q'];
+            $query->where(fn ($q) => $q->where('order_no', $search)
+                ->orWhere('client_order_id', $search)->orWhere('utr', $search));
+        }
+        return response()->streamDownload(function () use ($query) {
+            $out = fopen('php://output', 'w');
+            fputcsv($out, ['Order ID', 'Amount INR', 'Status', 'Environment', 'Created at'], ',', '"', '');
+            $safe = static function ($value) {
+                $value = (string) $value;
+                return preg_match('/^\\s*[=+\\-@]|^[\\t\\r\\n]/', $value) ? "'".$value : $value;
+            };
+            foreach ($query->select(['id','order_no','amount','status','environment','created_at'])->lazyById(500) as $order) {
+                fputcsv($out, array_map($safe, [$order->order_no, $order->amount, $order->status,
+                    $order->environment, $order->created_at->toIso8601String()]), ',', '"', '');
+            }
+            fclose($out);
+        }, 'namspe-orders-'.$environment.'.csv', ['Content-Type' => 'text/csv; charset=UTF-8', 'Cache-Control' => 'private, no-store']);
+    }
+
     public function create(Request $request)
     {
         return view('orders.create', [
