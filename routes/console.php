@@ -400,3 +400,22 @@ Artisan::command('billing:mark-overdue', function (BillingReconciliationService 
 Schedule::command('billing:mark-overdue')->hourly()->withoutOverlapping(10);
 
 Schedule::command('billing:send-renewal-reminders')->hourly()->withoutOverlapping(60);
+
+Artisan::command('namspe:bootstrap', function (InstallationManager $installer) {
+    if (config('database.default') !== 'mysql' || ! $installer->databaseIsMigrated()) {
+        $this->error('A fully migrated MySQL database is required.');
+        return 1;
+    }
+    if (! User::where('role', 'admin')->exists()) {
+        $email = (string) getenv('NAMSPE_ADMIN_EMAIL');
+        $password = (string) getenv('NAMSPE_ADMIN_PASSWORD');
+        if (! filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 16) {
+            $this->error('Configure initial administrator email and a password of at least 16 characters in hosting secrets.');
+            return 1;
+        }
+        $installer->createAdminUser('NamsPe administrator', $email, $password);
+    }
+    $installer->markInstalled();
+    $this->info('NamsPe installation locked.');
+    return 0;
+})->purpose('Initialize hosted NamsPe from operator-provided environment secrets');
